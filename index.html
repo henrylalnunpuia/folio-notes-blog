@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Folio — A simple notes and blog website." />
+  <title>Folio — Notes &amp; Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#notes" class="brand" id="brandBtn">Folio</a>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button type="button" class="tab is-active" id="tabNotes" aria-pressed="true">Notes</button>
+      <button type="button" class="tab" id="tabBlog" aria-pressed="false">Blog</button>
+    </nav>
+
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+      <span class="theme-label" id="themeIcon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <!-- NOTES VIEW -->
+  <main class="notes-layout" id="notesView">
+    <aside class="notes-sidebar" aria-label="Notes list">
+      <div class="sidebar-top">
+        <input
+          type="search"
+          id="noteSearch"
+          class="search-input"
+          placeholder="Search notes..."
+          aria-label="Search notes"
+        />
+        <button type="button" class="btn btn-primary" id="newNoteBtn">+ New</button>
+      </div>
+      <ul class="note-list" id="noteList"></ul>
+    </aside>
+
+    <section class="note-editor-wrap" aria-label="Note editor">
+      <div class="empty-box" id="noteEmpty" hidden>
+        <h2>No note selected</h2>
+        <p>Write down a quick thought or reminder.</p>
+        <button type="button" class="btn btn-primary" id="emptyNewNoteBtn">+ New Note</button>
+      </div>
+
+      <div class="editor-card" id="noteEditor" hidden>
+        <input
+          type="text"
+          id="noteTitle"
+          class="editor-title"
+          placeholder="Note title..."
+          aria-label="Note title"
+        />
+        <textarea
+          id="noteBody"
+          class="editor-body"
+          placeholder="Start writing your note..."
+          aria-label="Note content"
+        ></textarea>
+        <div class="editor-footer">
+          <span class="muted-text" id="noteStatus">Saved</span>
+          <div class="footer-actions">
+            <button type="button" class="btn btn-ghost" id="noteToBlogBtn">Move to Blog</button>
+            <button type="button" class="btn btn-danger-ghost" id="deleteNoteBtn">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BLOG VIEW -->
+  <main class="blog-layout" id="blogView" hidden>
+    <!-- Blog Post List -->
+    <section class="blog-container" id="blogListView">
+      <div class="blog-header">
+        <div>
+          <h1>Blog</h1>
+          <p class="muted-text">Simple posts written and saved right in your browser.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="newPostBtn">+ Write Post</button>
+      </div>
+
+      <div class="post-list" id="postList"></div>
+
+      <div class="empty-box" id="blogEmpty" hidden>
+        <h2>No blog posts yet</h2>
+        <p>Click "Write Post" to publish your first article.</p>
+        <button type="button" class="btn btn-primary" id="emptyNewPostBtn">+ Write Post</button>
+      </div>
+    </section>
+
+    <!-- Single Post Reader -->
+    <section class="blog-container" id="blogReadView" hidden>
+      <div class="view-bar">
+        <button type="button" class="btn btn-ghost" id="backToBlogBtn">← All Posts</button>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-ghost" id="editPostBtn">Edit</button>
+          <button type="button" class="btn btn-danger-ghost" id="deletePostBtn">Delete</button>
+        </div>
+      </div>
+
+      <article class="post-article" id="postArticle"></article>
+    </section>
+
+    <!-- Blog Post Editor -->
+    <section class="blog-container" id="blogEditView" hidden>
+      <div class="view-bar">
+        <button type="button" class="btn btn-ghost" id="cancelPostEditBtn">← All Posts</button>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-ghost" id="postStatusToggle">Published</button>
+          <button type="button" class="btn btn-primary" id="donePostEditBtn">Done</button>
+        </div>
+      </div>
+
+      <div class="editor-card post-editor-card">
+        <input
+          type="text"
+          id="postTitle"
+          class="editor-title"
+          placeholder="Post title..."
+          aria-label="Blog post title"
+        />
+        <textarea
+          id="postBody"
+          class="editor-body"
+          placeholder="Write your blog post here... Leave a blank line for a new paragraph."
+          aria-label="Blog post content"
+        ></textarea>
+        <div class="editor-footer">
+          <span class="muted-text" id="postSaveStatus">Saved</span>
+          <button type="button" class="btn btn-danger-ghost" id="deletePostEditBtn">Delete</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
